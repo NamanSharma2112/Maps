@@ -31,6 +31,7 @@ import type { Continent, LatLng, MapBubble, MapThemeId, Region, VideoPoint } fro
 import { CITIES, HUB_ARCS, HUB_MARKERS, INDIA_CITIES, INDIA_POPULATION_2011, WORLD_POPULATION } from "./data";
 import { Code } from "./Code";
 import { Segmented, Toggle, LazyMount, InstallTabs } from "./ui";
+import { Ground, Sky } from "./Blocks";
 import { Studio } from "./Studio";
 import { lookImage } from "./looks";
 
@@ -804,6 +805,9 @@ export default function App() {
         {view === "creators" ? (
           <Studio />
         ) : (<>
+        <div className="landing">
+        <div className="landing__hero">
+        <Sky />
         <section className="hero">
           <div className="hero__copy">
             <h1>Maps for videos and apps.</h1>
@@ -821,6 +825,8 @@ export default function App() {
             <Map3D theme="blocks" aspect={1.05} sky={false} controls={false} markers={HERO_POINTS} arcs={HUB_ARCS} initialView={{ lat: 22, lng: 70 }} aria-label="Turning globe made of blocks, with routes between cities" />
           </div>
         </section>
+        <Ground />
+        </div>
         <section className="makers" aria-labelledby="makers-h">
           <div className="makers__head">
             <div>
@@ -835,6 +841,7 @@ export default function App() {
             ))}
           </div>
         </section>
+        </div>
 
         <div className="docs">
           <Sidebar />

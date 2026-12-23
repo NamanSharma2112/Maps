@@ -685,3 +685,46 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px 
 .map3d-stage { overflow: hidden; border-radius: 10px; }
 .top__nav a { white-space: nowrap; }
 @media (max-width: 460px) { .top__nav { gap: 14px; } .brand__ui { display: none; } }
+
+/* ── landing page: a touch of Block world ─────────────────────
+   Pixel headlines, square blocks for buttons and cards, a strip of land. Docs and Studio stay plain. */
+.landing {
+  --sky-top: #cfe6ff; --cloud: #ffffff; --cloud-under: #e3eefb;
+  --grass: #7cbd4b; --grass-2: #5da144; --soil: #9a6b43; --soil-2: #855a37; --stone: #8f9298; --leaf: #4f8a5b; --leaf-2: #3f744a; --trunk: #6b4a2e;
+  --block-edge: rgb(0 0 0 / 0.32); --block-lit: rgb(255 255 255 / 0.28);
+}
+:root.dark .landing, :root[data-theme="dark"] .landing {
+  --sky-top: #14204a;
+  --grass: #4c7f33; --grass-2: #3a6b2f; --soil: #5a3f2a; --soil-2: #4a3322; --stone: #51545a; --leaf: #2f5a3c; --leaf-2: #264a31; --trunk: #3f2c1c;
+  --block-edge: rgb(0 0 0 / 0.5); --block-lit: rgb(255 255 255 / 0.14);
+}
+.landing__hero { position: relative; overflow: hidden; background: linear-gradient(var(--sky-top), var(--mr-background) 78%); }
+.landing .hero { position: relative; padding-bottom: 8px; }
+.landing :is(h1, h2) { font-family: "Pixelify Sans", var(--font-sans); font-weight: 600; letter-spacing: 0; }
+.landing .hero__lead { color: color-mix(in oklab, var(--mr-foreground) 72%, transparent); }
+.sky { position: absolute; inset: 0; pointer-events: none; }
+.cloud { position: absolute; fill: var(--cloud); }
+.cloud__under { fill: var(--cloud-under); }
+.stars { display: none; fill: #fff; }
+:root.dark .cloud { display: none; }
+:root.dark .stars { display: block; }
+.ground { position: relative; display: block; margin-top: -40px; }
+.ground__grass { fill: var(--grass); } .ground__grass2 { fill: var(--grass-2); }
+.ground__soil { fill: var(--soil); } .ground__soil2 { fill: var(--soil-2); } .ground__stone { fill: var(--stone); }
+.ground__leaf { fill: var(--leaf); } .ground__leaf2 { fill: var(--leaf-2); } .ground__trunk { fill: var(--trunk); }
+
+.landing .btn {
+  height: 42px; padding: 0 18px 3px; border: 0; border-radius: 0; opacity: 1;
+  background: var(--mr-background); box-shadow: inset 0 0 0 2px var(--mr-foreground), inset 0 -5px 0 color-mix(in oklab, var(--mr-foreground) 22%, transparent);
+}
+.landing .btn--primary { background: #2f7a33; color: #fff; box-shadow: inset 0 3px 0 var(--block-lit), inset 0 -5px 0 var(--block-edge); }
+.landing .btn:hover { background: var(--mr-surface-muted); }
+.landing .btn--primary:hover { background: #296d2d; }
+.landing .btn:active { padding-bottom: 0; transform: translateY(2px); box-shadow: inset 0 0 0 2px var(--mr-foreground); }
+.landing .btn--primary:active { box-shadow: inset 0 3px 0 var(--block-edge); }
+.landing .maker img { border-radius: 0; box-shadow: 0 6px 0 var(--soil-2); }
+.landing .maker { gap: 14px; }
+.landing .maker:hover img { box-shadow: 0 6px 0 var(--grass-2); }
+.landing .makers__grid { gap: 22px 16px; }
+@media (max-width: 1000px) { .ground { margin-top: 0; } .sky { display: none; } }
+@media (prefers-reduced-motion: reduce) { .landing .maker img { transition: none; } .landing .maker:hover img { transform: none; } }

@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import { Embed } from "./Embed";
 import { decodeProject } from "./project";
+import "@fontsource/pixelify-sans/latin-600.css";
 import "./demo.css";
 
 /** `#embed=…` shows one map on its own, for iframes. */
