@@ -28,7 +28,20 @@ export {
   MercatorWorldMap,
 } from "./components/presets";
 export { VideoMap } from "./components/VideoMap";
-export type { VideoMapProps, VideoMapHandle, VideoStop, VideoAspect, VideoTheme } from "./components/VideoMap";
+export type {
+  VideoHistory, VideoMapProps, VideoMapHandle, VideoStop, VideoAspect, VideoTheme, VideoView, VideoFormat, VideoPoint, VideoHighlight,
+} from "./components/VideoMap";
+export { Map3D } from "./components/Map3D";
+export type { Map3DProps } from "./components/Map3D";
+export { MAP_THEMES } from "./engine/themes";
+export type { MapTheme, MapThemeId } from "./engine/themes";
+export type { VehicleKind, MarkerIcon } from "./engine/draw";
+export { HistoryMap } from "./components/HistoryMap";
+export type { HistoryMapProps } from "./components/HistoryMap";
+export { HISTORY_EVENTS, HISTORY_NOTE, HISTORY_START, POWERS, governedBy, powersIn } from "./data/history";
+export type { HistoryEvent, Power, PowerId } from "./data/history";
+export { LANDMARKS, findLandmark } from "./data/landmarks";
+export type { Landmark } from "./data/landmarks";
 export { MapSkeleton } from "./components/MapSkeleton";
 export type { MapSkeletonProps } from "./components/MapSkeleton";
 export { CountryMap } from "./components/CountryMap";

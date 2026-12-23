@@ -334,3 +334,20 @@
 .mr-map:not(.is-visible) .mr-enter { animation-play-state: paused; }
 
 .mr-marker__pin { stroke: var(--mr-background); stroke-width: 1.5; stroke-linejoin: round; }
+
+/* ── 3D maps ────────────────────────────────────────────────── */
+.mr-map3d { width: 100%; max-width: 100%; }
+.mr-map3d canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; border-radius: inherit; }
+.mr-map3d canvas:active { cursor: grabbing; }
+.mr-map3d.is-pointing canvas:not(:active) { cursor: pointer; }
+.mr-map3d canvas:focus-visible { outline: 2px solid var(--mr-accent); outline-offset: 2px; }
+
+/* ── history timeline ───────────────────────────────────────── */
+.mr-history { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.mr-history__bar { display: flex; align-items: center; gap: 14px; }
+.mr-history__bar input { flex: 1; min-width: 0; accent-color: var(--mr-accent); }
+.mr-history__play { width: 68px; height: 34px; flex: none; border: 1px solid var(--mr-border); border-radius: 8px; background: var(--mr-surface); color: var(--mr-foreground); font: 500 13px/1 var(--mr-font); cursor: pointer; }
+.mr-history__play:hover { background: var(--mr-surface-muted); }
+.mr-history__play:focus-visible { outline: 2px solid var(--mr-accent); outline-offset: 2px; }
+.mr-history__year { min-width: 64px; text-align: right; font: 600 24px/1 var(--mr-font); font-variant-numeric: tabular-nums; }
+.mr-history__event { min-height: 1.5em; margin: 0; color: var(--mr-muted); font-size: 14px; }

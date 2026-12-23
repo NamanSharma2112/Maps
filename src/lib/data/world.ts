@@ -1,6 +1,6 @@
 import type { Feature, FeatureCollection, MultiLineString, MultiPolygon, Polygon } from "geojson";
 import type { GeometryCollection, Topology } from "topojson-specification";
-import { feature, merge, mesh } from "topojson-client";
+import { feature, merge, mesh, neighbors } from "topojson-client";
 import { geoBounds, geoContains, geoEquirectangular, geoPath } from "d3-geo";
 import { canRasterise } from "../utils/raster";
 // Natural Earth 1:50m, lightly simplified (scripts/build-world.mjs)
@@ -67,6 +67,12 @@ export function getWorld(detail: Detail = "high"): World {
       borders: { type: "MultiLineString", coordinates: [...outside.coordinates, ...inside.coordinates] },
     };
   }
+  // Natural Earth gives a few dependencies their parent's ISO number (Ashmore and Cartier Is. = Australia).
+  // The largest shape keeps it; the others get their own.
+  const size = (c: CountryFeature) => JSON.stringify(c.geometry.coordinates).length;
+  const owner = new Map<string, CountryFeature>();
+  for (const c of built.countries) { const o = owner.get(c.id); if (!o || size(c) > size(o)) owner.set(c.id, c); }
+  for (const c of built.countries) if (owner.get(c.id) !== c) c.id = c.properties.name;
   worlds[detail] = built;
   return built;
 }
@@ -162,4 +168,26 @@ export function getLandDots(spacing = 1.6): Float32Array {
   const arr = new Float32Array(out);
   dotCache.set(spacing, arr);
   return arr;
+}
+
+let colorIndex: Map<string, number> | null = null;
+/** A small colour number per country (0–5) such that countries sharing a border differ. */
+export function countryColorIndex(id: string): number {
+  if (!colorIndex) {
+    colorIndex = new Map();
+    const geoms = (lowTopo as unknown as Countries).objects.countries.geometries;
+    const near = neighbors(geoms as never);
+    const ids = getWorld("low").countries.map((c) => c.id);
+    const picked: number[] = [];
+    // most-connected first; start from a spread-out number so islands vary too
+    const order = geoms.map((_, i) => i).sort((a, b) => near[b].length - near[a].length);
+    for (const i of order) {
+      const used = new Set(near[i].map((j) => picked[j]));
+      let c = (i * 7) % 6;
+      for (let n = 0; n < 6 && used.has(c); n++) c = (c + 1) % 6;
+      picked[i] = c;
+      colorIndex.set(ids[i], c);
+    }
+  }
+  return colorIndex.get(id) ?? 0;
 }

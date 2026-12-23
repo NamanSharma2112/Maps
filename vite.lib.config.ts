@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 
 export default defineConfig({
   plugins: [react()],
+  publicDir: false,
   build: {
     outDir: "dist",
     emptyOutDir: true,
@@ -14,7 +15,7 @@ export default defineConfig({
       fileName: (format) => (format === "es" ? "meridian-ui.js" : "meridian-ui.cjs"),
     },
     rollupOptions: {
-      external: ["react", "react-dom", "react/jsx-runtime", "d3-geo", "topojson-client"],
+      external: ["react", "react-dom", "react/jsx-runtime", "d3-geo", "topojson-client", /^three(\/|$)/],
     },
   },
 });

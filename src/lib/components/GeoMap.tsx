@@ -27,6 +27,8 @@ export interface BaseMapProps {
   steps?: number;
   /** Custom bin colors, lightest → darkest. Overrides `steps`. */
   colors?: string[];
+  /** Exact fill per region, by name or id. Wins over `data`. */
+  regionColors?: Record<string, string>;
   /** Name of the value, shown in the tooltip and legend. */
   valueLabel?: string;
   formatValue?: (value: number) => string;
@@ -123,6 +125,7 @@ export function GeoMap({
   attribution,
   fitPadding = 0,
   regionFill,
+  regionColors,
   variant = "solid",
   data,
   scale = "quantile",
@@ -390,6 +393,7 @@ export function GeoMap({
 
   // ── render helpers ─────────────────────────────────────────
   const fillOf = (i: number) =>
+    regionColors?.[regions[i].id] ?? regionColors?.[regions[i].name] ??
     colorScale?.colorOf(values?.[i]) ??
     (variant === "outline" ? "transparent" : regionFill ?? (variant === "dots" ? "var(--mr-dot)" : "var(--mr-land)"));
   const hoverRegion = hover?.kind === "region" ? hover.i : -1;
@@ -472,7 +476,7 @@ export function GeoMap({
       </>
     ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [path, underlay, overlay, variant, contextPaths, regionPaths, regions, canClick, hoverRegion, selectedIndex, values, colorScale, regionFill, centroids, width, dots, dotScale, interactive, formatValue],
+    [path, underlay, overlay, variant, contextPaths, regionPaths, regions, canClick, hoverRegion, selectedIndex, values, colorScale, regionFill, regionColors, centroids, width, dots, dotScale, interactive, formatValue],
   );
 
   const tooltip = (() => {

@@ -7,6 +7,9 @@ import {
   IndiaMap,
   MapControls,
   MapLegend,
+  Map3D,
+  HistoryMap,
+  MAP_THEMES,
   WorldMap,
   DottedGlobe,
   SolidGlobe,
@@ -20,16 +23,16 @@ import {
   RankingBars,
   citiesIn,
   getCountryRegions,
-  CITIES as CITY_LIST,
   CONTINENTS,
   formatCompact,
   formatNumber,
 } from "../lib";
-import type { Continent, LatLng, MapBubble, Region } from "../lib";
+import type { Continent, LatLng, MapBubble, MapThemeId, Region, VideoPoint } from "../lib";
 import { CITIES, HUB_ARCS, HUB_MARKERS, INDIA_CITIES, INDIA_POPULATION_2011, WORLD_POPULATION } from "./data";
 import { Code } from "./Code";
 import { Segmented, Toggle, LazyMount, InstallTabs } from "./ui";
 import { Studio } from "./Studio";
+import { lookImage } from "./looks";
 
 const REPO = "https://github.com/NamanSharma2112/Maps";
 
@@ -139,6 +142,83 @@ const SHARED_PROPS: PropRow[] = [
 ];
 
 /* ── sections ───────────────────────────────────────────────── */
+
+const HERO_POINTS: VideoPoint[] = [{ ...CITIES.delhi, icon: "pin" }, { ...CITIES.london, icon: "pin" }, { ...CITIES.tokyo, icon: "star" }, { ...CITIES.sydney, icon: "pin" }, { ...CITIES.newYork, icon: "flag" }];
+
+function Map3DSection() {
+  const [shape, setShape] = useState<"globe" | "flat">("flat");
+  const [variant, setVariant] = useState<"solid" | "blocks">("blocks");
+  const [theme, setTheme] = useState<MapThemeId>("blocks");
+  const [picked, setPicked] = useState("");
+  const code = `import { Map3D } from "meridian-ui";
+
+<Map3D
+  shape="${shape}"
+  theme="${theme}"
+  variant="${variant}"
+  markers={[{ lat: 28.61, lng: 77.21, label: "New Delhi", icon: "pin" }]}
+  arcs={routes}
+  highlights={[{ country: "India", color: "#ff4d5e" }]}
+  onCountryClick={(c) => console.log(c.name)}
+/>`;
+  return (
+    <Section id="maps-3d" title="3D maps" badge="New" lead="A globe or a raised map you can turn, tilt and zoom, with smooth countries or voxel blocks. three.js loads only when one is on the page.">
+      <Preview
+        code={code}
+        shape={shape === "globe" ? "globe" : "map"}
+        toolbar={
+          <>
+            <select className="input input--sm" aria-label="Theme" value={theme} onChange={(e) => { const t = e.target.value as MapThemeId; setTheme(t); setVariant(MAP_THEMES[t].variant === "blocks" ? "blocks" : "solid"); }}>
+              {Object.values(MAP_THEMES).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+            </select>
+            <Segmented label="Shape" value={shape} onChange={setShape} options={[{ value: "flat", label: "Map" }, { value: "globe", label: "Globe" }]} />
+            <Segmented label="Land" value={variant} onChange={setVariant} options={[{ value: "solid", label: "Smooth" }, { value: "blocks", label: "Blocks" }]} />
+          </>
+        }
+        footer={<div className="preview__foot"><span className="muted">{picked ? `You clicked ${picked}.` : "Drag to move, click a country, Ctrl or ⌘ + scroll to zoom."}</span></div>}
+      >
+        <div className="map3d-stage">
+          <Map3D shape={shape} theme={theme} variant={variant} markers={HERO_POINTS} arcs={HUB_ARCS} initialView={shape === "flat" ? { lat: 22, lng: 70, zoom: 2.6 } : { lat: 20, lng: 70 }} onCountryClick={(c) => setPicked(c.name)} />
+        </div>
+      </Preview>
+      <PropsTable
+        rows={[
+          ["shape", '"globe" | "flat"', '"globe"', "A globe, or a raised map seen at an angle."],
+          ["theme", 'MapThemeId | "auto"', '"auto"', "One of 14 looks in MAP_THEMES, or the page's own tokens."],
+          ["variant", '"solid" | "blocks"', "from theme", "Smooth raised countries or voxel blocks."],
+          ["markers", "VideoPoint[]", "[]", "{ lat, lng, label?, icon?, color? }. icon is pin, star, heart, flag, dot or an emoji."],
+          ["arcs", "MapArc[]", "[]", "Animated routes that rise off the ground."],
+          ["highlights", "{ country, color? }[]", "[]", "Colours and lifts countries."],
+          ["initialView", "{ lat, lng, zoom? }", "{ lat: 20, lng: 60 }", "Where the camera starts."],
+          ["tilt / autoRotate", "number", "45 / 6", "Camera angle in degrees; turn per second."],
+          ["relief / blockSize", "number", "1 / 3", "Land height; block edge for the blocks variant."],
+          ["onCountryClick", "(region) => void", "—", "Called with { id, name }."],
+        ]}
+      />
+    </Section>
+  );
+}
+
+function HistorySection() {
+  const code = `import { HistoryMap, governedBy } from "meridian-ui";
+
+<HistoryMap from={1926} />
+
+governedBy("356", 1930); // "uk": India, by ISO number`;
+  return (
+    <Section id="history" title="100 years timeline" badge="New" lead="Drag through a century and watch empires shrink and countries appear. Shapes are today's outlines coloured by who governed them, so period borders are approximate.">
+      <Preview code={code}><HistoryMap /></Preview>
+      <PropsTable
+        rows={[
+          ["from / to", "number", "1926 / this year", "Range of the slider."],
+          ["defaultYear", "number", "from", "Year shown first."],
+          ["seconds", "number", "25", "How long Play takes to cover the range."],
+          ["onYearChange", "(year: number) => void", "—", "Called as the year moves."],
+        ]}
+      />
+    </Section>
+  );
+}
 
 const FOCUS_CITIES: { key: string; label: string; at: LatLng }[] = [
   { key: "delhi", label: "Delhi", at: CITIES.delhi },
@@ -644,6 +724,8 @@ ${mode === "choropleth" ? `<WorldMap variant="solid" data={population} legend="P
 /* ── page ───────────────────────────────────────────────────── */
 
 const NAV = [
+  { id: "maps-3d", label: "3D maps" },
+  { id: "history", label: "100 years timeline" },
   { id: "globe", label: "Globe" },
   { id: "world-map", label: "World map" },
   { id: "gallery", label: "Styles gallery" },
@@ -656,7 +738,7 @@ const NAV = [
 
 /** Sidebar with scroll-spy. Its state lives here so scrolling only re-renders this list. */
 function Sidebar() {
-  const [active, setActive] = useState("globe");
+  const [active, setActive] = useState("maps-3d");
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => {
@@ -684,9 +766,9 @@ function Sidebar() {
 
 export default function App() {
   const { dark, toggle } = useTheme();
-  const [view, setView] = useState<"dev" | "creators">(() => (location.hash === "#creators" ? "creators" : "dev"));
+  const [view, setView] = useState<"dev" | "creators">(() => (/^#(creators$|p=)/.test(location.hash) ? "creators" : "dev"));
   useEffect(() => {
-    const on = () => setView(location.hash === "#creators" ? "creators" : "dev");
+    const on = () => setView(/^#(creators$|p=)/.test(location.hash) ? "creators" : "dev");
     window.addEventListener("hashchange", on);
     return () => window.removeEventListener("hashchange", on);
   }, []);
@@ -704,8 +786,8 @@ export default function App() {
             Meridian <span className="brand__ui">UI</span>
           </a>
           <nav className="top__nav" aria-label="Main">
-            <a href="#developers" aria-current={view === "dev" ? "page" : undefined}>Developers</a>
-            <a href="#creators" aria-current={view === "creators" ? "page" : undefined}>Creators</a>
+            <a href="#creators" aria-current={view === "creators" ? "page" : undefined}>Creator Studio</a>
+            <a href="#developers" aria-current={view === "dev" ? "page" : undefined}>Components</a>
             <a href={REPO} target="_blank" rel="noreferrer">GitHub</a>
           </nav>
           <button type="button" className="icon-btn" onClick={toggle} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}>
@@ -724,35 +806,42 @@ export default function App() {
         ) : (<>
         <section className="hero">
           <div className="hero__copy">
-            <span className="eyebrow">React · d3-geo · no tile server</span>
-            <h1>Maps and globes, ready to drop in.</h1>
+            <h1>Maps for videos and apps.</h1>
             <p className="hero__lead">
-              Animated, themeable components for the world, India and every continent. Dotted or solid land, choropleth data,
-              pulsing markers and travelling arcs, drawn locally from Natural Earth and DataMeet boundaries.
+              Animate a route in 2D, 3D, on a globe or across a world of blocks, then export it for YouTube, Reels and TikTok.
+              Building an app? The same maps are React components.
             </p>
-            <InstallTabs />
             <div className="hero__actions">
-              <a className="btn btn--primary" href="#globe">Browse components</a>
-              <a className="btn" href="#creators">Video maps for creators</a>
-              <a className="btn" href={REPO} target="_blank" rel="noreferrer">View on GitHub</a>
+              <a className="btn btn--primary" href="#creators">Open Creator Studio</a>
+              <a className="btn" href="#maps-3d">Browse components</a>
             </div>
+            <InstallTabs />
           </div>
           <div className="hero__globe">
-            <Globe markers={HUB_MARKERS} arcs={HUB_ARCS} initialView={{ lat: 18, lng: 55 }} autoRotate={6} aria-label="Globe with animated routes between 14 cities" />
+            <Map3D theme="blocks" aspect={1.05} sky={false} controls={false} markers={HERO_POINTS} arcs={HUB_ARCS} initialView={{ lat: 22, lng: 70 }} aria-label="Turning globe made of blocks, with routes between cities" />
           </div>
         </section>
-        <section className="stats" aria-label="At a glance">
-          <div><b>11</b><span>Components</span></div>
-          <div><b>15</b><span>Ready-made presets</span></div>
-          <div><b>{ALL_COUNTRIES.length}</b><span>Countries and territories</span></div>
-          <div><b>36</b><span>Indian states and UTs</span></div>
-          <div><b>{CITY_LIST.length}</b><span>Built-in cities</span></div>
-                  </section>
+        <section className="makers" aria-labelledby="makers-h">
+          <div className="makers__head">
+            <div>
+              <h2 id="makers-h">Pick a look, press export</h2>
+              <p>Fourteen themes work in 2D, 3D and globe view. Add stops by name or by clicking the map, choose how you travel, and save an MP4 in every size.</p>
+            </div>
+            <a className="btn btn--primary" href="#creators">Open Creator Studio</a>
+          </div>
+          <div className="makers__grid">
+            {(["blocks", "cartoon", "terrain", "treasure", "neon", "papercut", "blueprint", "midnight"] as MapThemeId[]).map((t) => (
+              <a key={t} className="maker" href="#creators"><img src={lookImage(t)} alt={`${MAP_THEMES[t].name} theme, showing a route`} width={320} height={180} loading="lazy" />{MAP_THEMES[t].name}</a>
+            ))}
+          </div>
+        </section>
 
         <div className="docs">
           <Sidebar />
 
           <div className="content">
+            <Map3DSection />
+            <HistorySection />
             <GlobeSection />
             <WorldSection />
             <GallerySection />

@@ -22,6 +22,11 @@ describe("india data", () => {
 });
 
 describe("world data", () => {
+  it.each(["high", "low"] as const)("gives every country its own id (%s)", (d) => {
+    const list = getCountryRegions(d);
+    expect(new Set(list.map((c) => c.id)).size).toBe(list.length);
+    expect(list.find((c) => c.name === "Australia")!.id).toBe("036");
+  });
   it("knows land from sea", () => {
     expect(isLand(2.35, 48.85)).toBe(true); // Paris
     expect(isLand(-30, 30)).toBe(false); // mid-Atlantic

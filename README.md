@@ -12,6 +12,8 @@ Animated, themeable React components for maps and globes. Dotted or solid land, 
 
 | Component | What it is |
 | --- | --- |
+| `Map3D` | Interactive 3D world (three.js, loaded on demand): a globe or a raised, tilted map, with smooth countries or voxel blocks, in any of 14 themes. Markers, arcs, highlighted countries, country clicks. |
+| `HistoryMap` | A year slider over the last 100 years: who governed each present-day country, 1926 to today. |
 | `Globe` | Canvas orthographic globe. Dotted, solid or outline land; drag with inertia; arcs that lift off the surface; fly-to; day/night shading. |
 | `WorldMap` | Every country on Equal Earth (or Natural Earth, Mercator, equirectangular). Hex dot lattice or solid fills, markers, arcs, choropleth, zoom. |
 | `IndiaMap` | All 28 states and 8 union territories on official boundaries. Keys by state name or ISO 3166-2 code (`"MH"`, `"KA"`, …). |
@@ -86,7 +88,19 @@ import "meridian-ui/styles.css";
 
 ## Creator Studio
 
-The docs site has a full-screen editor at `#creators`: build a route from cities or countries, set the zoom depth for each stop, pick a frame (16:9, 9:16, 1:1, 4:5), theme, brand colour, captions and timing, scrub the timeline, then export video (up to 4K, 60 fps) or a PNG. Projects save in the browser.
+The site has a full-screen editor at `#creators`. Build a route from cities, countries, landmarks, coordinates or clicks on the map; add places with emoji markers; colour countries; run through 100 years; switch between 2D, 3D map and 3D globe; pick a theme; then export MP4 or WebM up to 4K, all four frame sizes at once, or a PNG. "Copy embed code" gives an `<iframe>` for any website, and "Copy share link" opens an editable copy. Projects save in the browser.
+
+### 3D maps, themes and the last 100 years
+
+```tsx
+<Map3D shape="flat" theme="blocks" markers={[{ lat: 28.61, lng: 77.21, label: "New Delhi", icon: "pin" }]} />
+<VideoMap view="globe" theme="terrain" tilt={30} orbit={2} stops={[{ country: "India" }, { country: "France", vehicle: "train" }]} />
+<VideoMap stops={[]} history={{ from: 1926, to: 2026, seconds: 30 }} />
+```
+
+Themes: `blocks`, `cartoon`, `terrain`, `treasure`, `neon`, `papercut`, `candy`, `atlas`, `blueprint`, `chalk`, `midnight`, `dark`, `light`, `sand`. Some use display lettering (Pixelify Sans, Baloo 2, Orbitron, Pirata One, Gochi Hand from Google Fonts): load it on your page, or they fall back to your page font. 3D needs WebGL 2; `VideoMap` falls back to 2D without it.
+
+Mountains, climate and trees are stylised, not survey data. History uses today's outlines coloured by who governed them; period borders differed in places, and wartime occupations and divided states are simplified (`src/lib/data/history.ts`).
 
 ## Theming
 

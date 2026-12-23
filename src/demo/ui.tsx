@@ -24,8 +24,20 @@ export function Toggle({ checked, onChange, children }: { checked: boolean; onCh
   );
 }
 
-/** Saves a file. Works in browsers; sandboxed previews may block it. */
-export function save(blob: Blob, name: string) {
+type HostSave = { save: (r: { filename: string; data: Blob }) => Promise<unknown> };
+
+/** Saves a file: a normal download, or through the host page when the site runs inside a Claude artifact. */
+export async function save(blob: Blob, name: string) {
+  const host = (window as { claude?: { use?: (n: string) => Promise<HostSave | null> } }).claude;
+  const viaHost = host?.use ? await host.use("downloads") : null;
+  if (viaHost) {
+    try {
+      await viaHost.save({ filename: name, data: blob });
+    } catch (e) {
+      throw new Error((e as { code?: string }).code === "declined" ? "Not saved: you declined the download." : "This page could not save the file. Open the site in a browser tab and export there.");
+    }
+    return;
+  }
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
