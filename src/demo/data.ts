@@ -1,4 +1,4 @@
-import type { MapArc, MapMarker } from "../lib";
+import type { MapArc, MapMarker, VideoPoint } from "../lib";
 
 export const CITIES = {
   delhi: { lat: 28.6139, lng: 77.209, label: "New Delhi" },
@@ -75,3 +75,5 @@ export const WORLD_POPULATION: Record<string, number> = {
   Kyrgyzstan: 7, "El Salvador": 6, Turkmenistan: 6, Denmark: 6, Finland: 6, Norway: 5, Ireland: 5,
   "New Zealand": 5, Mongolia: 3, Namibia: 3, Botswana: 3, Iceland: 0.4,
 };
+
+export const HERO_POINTS: VideoPoint[] = [{ ...CITIES.delhi, icon: "pin" }, { ...CITIES.london, icon: "pin" }, { ...CITIES.tokyo, icon: "star" }, { ...CITIES.sydney, icon: "pin" }, { ...CITIES.newYork, icon: "flag" }];

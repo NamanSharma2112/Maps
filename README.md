@@ -88,7 +88,7 @@ import "meridian-ui/styles.css";
 
 ## Creator Studio
 
-The site has a full-screen editor at `#creators`. Build a route from cities, countries, landmarks, coordinates or clicks on the map; add places with emoji markers; colour countries; run through 100 years; switch between 2D, 3D map and 3D globe; pick a theme; then export MP4 or WebM up to 4K, all four frame sizes at once, or a PNG. "Copy embed code" gives an `<iframe>` for any website, and "Copy share link" opens an editable copy. Projects save in the browser.
+The site has three pages: the landing page, the component reference at `#components` (each section has its own link, such as `#globe`), and a full-screen editor at `#creators`. Build a route from cities, countries, landmarks, coordinates or clicks on the map; add places with emoji markers; colour countries; run through 100 years; switch between 2D, 3D map and 3D globe; pick a theme; then export MP4 or WebM up to 4K, all four frame sizes at once, or a PNG. "Copy embed code" gives an `<iframe>` for any website, and "Copy share link" opens an editable copy. Projects save in the browser.
 
 ### 3D maps, themes and the last 100 years
 

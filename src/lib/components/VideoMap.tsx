@@ -207,6 +207,13 @@ export const VideoMap = forwardRef<VideoMapHandle, VideoMapProps>(function Video
 ) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const onScreen = useRef(true);
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([e]) => { onScreen.current = e.isIntersecting; }, { rootMargin: "64px" });
+    io.observe(wrapRef.current!);
+    return () => io.disconnect();
+  }, []);
   const clock = useRef({ start: performance.now(), once: false, onEnd: null as null | (() => void), paused: false, pausedT: 0 });
   const progressRef = useRef(onProgress);
   progressRef.current = onProgress;
@@ -363,6 +370,8 @@ export const VideoMap = forwardRef<VideoMapHandle, VideoMapProps>(function Video
     };
 
     const draw = (now: number) => {
+      // off screen: keep time but skip the work, unless a recording needs the frames
+      if (!onScreen.current && !clock.current.once) { raf = requestAnimationFrame(draw); return; }
       let t = clock.current.paused ? clock.current.pausedT : Math.max(0, ((now - clock.current.start) / 1000) * speed);
       if (t > duration && !clock.current.paused) {
         if (clock.current.once) { clock.current.once = false; clock.current.onEnd?.(); clock.current.onEnd = null; }
