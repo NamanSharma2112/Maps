@@ -313,7 +313,7 @@ function draw(t: number) {
     const s = tall ? 1080 : 1060, cy = lerp(H + s * 0.55, H * (tall ? 0.8 : 0.87), rise);
     g.drawImage(globeLayer(t), W / 2 - s / 2, cy - s / 2, s, s);
   }
-  g.drawImage(groundLayer, 0, 0);
+  g.drawImage(groundLayer, 0, Math.round((1 - out(at(t, T.shrink, T.shrink + 0.45))) * (H - GROUND + CELL * 7))); // comes up as the map shrinks
   if (t > T.shrink && t < T.clear) T.lands.forEach((l, i) => { if (t > l && t < l + 0.7 && !(tall && i > 1)) dust(g, SLOTS[i].x + SLOTS[i].w / 2, base + 12, t - l, 9, i + 7); });
 
   button(t, BUTTON);
