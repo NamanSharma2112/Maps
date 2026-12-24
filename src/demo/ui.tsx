@@ -55,7 +55,7 @@ export function LazyMount({ children, shape = "map", aspect = 2 }: { children: R
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") { setShown(true); return; }
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setShown(true); io.disconnect(); } }, { rootMargin: "200px" });
+    const io = new IntersectionObserver((list) => { if (list.some((e) => e.isIntersecting)) { setShown(true); io.disconnect(); } }, { rootMargin: "200px" });
     io.observe(el);
     return () => io.disconnect();
   }, []);

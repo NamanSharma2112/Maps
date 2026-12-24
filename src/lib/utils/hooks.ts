@@ -41,7 +41,7 @@ export function useInView<T extends Element>(ref: React.RefObject<T>) {
   useEffect(() => {
     const el = ref.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { rootMargin: "64px" });
+    const io = new IntersectionObserver((list) => setInView(list[list.length - 1].isIntersecting), { rootMargin: "64px" });
     io.observe(el);
     return () => io.disconnect();
   }, [ref]);

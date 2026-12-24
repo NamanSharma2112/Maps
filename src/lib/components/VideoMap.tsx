@@ -210,7 +210,7 @@ export const VideoMap = forwardRef<VideoMapHandle, VideoMapProps>(function Video
   const onScreen = useRef(true);
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(([e]) => { onScreen.current = e.isIntersecting; }, { rootMargin: "64px" });
+    const io = new IntersectionObserver((list) => { onScreen.current = list[list.length - 1].isIntersecting; }, { rootMargin: "64px" });
     io.observe(wrapRef.current!);
     return () => io.disconnect();
   }, []);
