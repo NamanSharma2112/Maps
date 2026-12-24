@@ -1,0 +1,6 @@
+{
+  "fps": 60, "seconds": 12,
+  "taps": [0.25, 0.45], "pin": 0.55, "takeoff": 2.2, "arrive": 4.6,
+  "wipes": [5.2, 5.7, 6.2, 6.7], "home": 7.2, "shrink": 7.35, "button": 7.8, "click": 8.4,
+  "lands": [8.95, 9.07, 9.19, 9.31], "clear": 10.2, "logo": 10.85
+}
